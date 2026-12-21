@@ -4,8 +4,8 @@
 // Monitors competitor pricing pages, legal ToS & changelogs with structured price deltas & RFC 3161 proof.
 
 const DEFAULT_BASE = 'https://regwatch.creasework.com';
-const UPGRADE_URL = `${DEFAULT_BASE}/buy/instant?pack=starter_monthly&ref=github`;
-const PRO_URL = `${DEFAULT_BASE}/buy/instant?pack=pro_monthly&ref=github`;
+const UPGRADE_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const PRO_URL = `${DEFAULT_BASE}/pricing?ref=github`;
 
 function parseArgs(argv) {
   const pos = [];
