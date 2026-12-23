@@ -28,13 +28,15 @@ node regwatch.js rm <watch_id>
 
 ## Pricing (EUR — 2 Months Free on Annual)
 
-| Plan | Monthly | Annual | Included |
+| Plan | Monthly *(FOUNDING20 × 3 mo)* | Annual | Included |
 | :--- | ---: | ---: | :--- |
-| **Starter** | **€29/mo** | €290/yr | **10 pages**, daily checks, Slack/Discord/Webhook alerts |
-| **Pro** *(Most Popular)* | **€79/mo** | €790/yr | **50 pages**, hourly checks + **RFC 3161 proof** |
-| **Agency** | **€199/mo** | €1,990/yr | **250 pages**, 15-min checks + RFC 3161 proof |
+| **Free** | €0 | €0 | **1 weekly watch** + **15 extracts/mo** (no signup) |
+| **Solo** | **€7.20/mo** *(reg. €9)* | €90/yr | **3 pages**, daily checks + **300 extracts/mo** |
+| **Starter** | **€23.20/mo** *(reg. €29)* | €290/yr | **10 pages**, daily checks, Slack/Discord/Webhook alerts |
+| **Pro** *(Most Popular)* | **€63.20/mo** *(reg. €79)* | €790/yr | **50 pages**, hourly checks + **RFC 3161 proof** |
+| **Agency** | **€159.20/mo** *(reg. €199)* | €1,990/yr | **250 pages**, 15-min checks + RFC 3161 proof |
 
-**Plans (instant API key after checkout):** [Starter €29/mo](https://regwatch.creasework.com/pricing?ref=github) · [**Pro €79/mo**](https://regwatch.creasework.com/pricing?ref=github) · [Agency €199/mo](https://regwatch.creasework.com/pricing?ref=github) · [All plans & live demo](https://regwatch.creasework.com/pricing)
+**Plans (instant API key after checkout):** [Solo €7.20/mo](https://regwatch.creasework.com/pricing?ref=github) · [Starter €23.20/mo](https://regwatch.creasework.com/pricing?ref=github) · [**Pro €63.20/mo**](https://regwatch.creasework.com/pricing?ref=github) · [Agency €159.20/mo](https://regwatch.creasework.com/pricing?ref=github) · [All plans & live demo](https://regwatch.creasework.com/pricing)
 
 ## Support & License
 
