@@ -1,7 +1,7 @@
 {
   "name": "regwatch-cli",
   "version": "1.0.0",
-  "description": "Zero-dependency CLI to monitor competitor pricing, legal ToS & webpage changes with structured diffs and RFC 3161 proof via RegWatch (Creasework).",
+  "description": "Zero-dependency CLI to monitor competitor pricing, legal ToS & webpage changes with structured diffs and RFC 3161 technical proof via RegWatch (Creasework).",
   "bin": {
     "regwatch": "./regwatch.js"
   },
@@ -20,6 +20,8 @@
     "tos-monitor",
     "rfc3161",
     "webhooks",
+    "model-context-protocol",
+    "mcp-server",
     "cli"
   ],
   "author": "Creasework <hello@creasework.com>",

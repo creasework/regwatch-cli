@@ -2,10 +2,11 @@
 'use strict';
 // Zero-dependency CLI for RegWatch (Creasework — https://regwatch.creasework.com).
 // Monitors competitor pricing pages, legal ToS & changelogs with structured price deltas & RFC 3161 proof.
+// Hosted on OVHcloud Canada — zero third-party LLM calls.
 
 const DEFAULT_BASE = 'https://regwatch.creasework.com';
-const UPGRADE_URL = `${DEFAULT_BASE}/pricing?ref=github`;
-const PRO_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const PRICING_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const SUITE_PRICING_URL = 'https://creasework.com/pricing/';
 
 function parseArgs(argv) {
   const pos = [];
@@ -32,8 +33,9 @@ function requireKey(flags) {
   const k = String(flags['api-key'] || process.env.REGWATCH_API_KEY || '').trim();
   if (!k) {
     console.error('Missing API key. Pass --api-key KEY or set REGWATCH_API_KEY.');
-    console.error('Free key (no signup): regwatch free-key');
-    console.error(`Starter €29/mo (10 pages, daily): ${UPGRADE_URL}`);
+    console.error('Free key (15 extracts/mo, no signup): regwatch free-key');
+    console.error(`Solo €7.20/mo (3 daily watches + 300 extracts, FOUNDING20): ${PRICING_URL}`);
+    console.error(`Builder Pass €23.20/mo (all 7 APIs / 83 MCP tools, 7/7 instant): ${SUITE_PRICING_URL}`);
     process.exit(1);
   }
   return k;
@@ -47,7 +49,7 @@ function printHttpError(status, body, label) {
   } catch {}
   console.error(`Error (${label}, HTTP ${status}): ${msg}`);
   if (status === 401 || status === 402 || status === 429) {
-    console.error(`Upgrade (2 mo free annual): Starter €29/mo ${UPGRADE_URL} | Pro €79/mo ${PRO_URL}`);
+    console.error(`Upgrade (FOUNDING20 -20% × 3 mo): Solo €7.20/mo / Pro ${PRICING_URL} | Builder Pass €23.20/mo (7/7 instant) ${SUITE_PRICING_URL}`);
   }
 }
 
@@ -68,7 +70,7 @@ function usage() {
   console.log(`regwatch-cli — Competitor Pricing, ToS & Webpage Change Monitor (Creasework)
 
 Usage:
-  regwatch free-key                                     Mint a free API key
+  regwatch free-key                                     Mint a free API key (15 extracts/mo)
   regwatch extract <url> [--json]                       One-shot price & fingerprint extraction
   regwatch add <url> [--kind pricing|legal|changelog|general] [--cadence 60]
                [--label "..."] [--webhook URL] [--slack URL] [--email ADDR]
@@ -82,9 +84,11 @@ Env:
   REGWATCH_API_KEY   Your RegWatch API key
   REGWATCH_BASE_URL  Override API base URL (default ${DEFAULT_BASE})
 
-Plans (2 mo free annual):
-  Starter €29/mo (10 pages, daily)   ${UPGRADE_URL}
-  Pro     €79/mo (50 pages, hourly)  ${PRO_URL}`);
+Plans (FOUNDING20 -20% × 3 mo auto-applied; 2 mo free annual):
+  Solo    €7.20/mo  (reg. €9,  3 daily watches + 300 extracts) ${PRICING_URL}
+  Starter €23.20/mo (reg. €29, 10 daily watches)               ${PRICING_URL}
+  Pro     €63.20/mo (reg. €79, 50 hourly watches + RFC 3161)   ${PRICING_URL}
+  Builder €23.20/mo (all 7 APIs / 83 MCP tools, 7/7 instant)   ${SUITE_PRICING_URL}`);
 }
 
 async function main() {
